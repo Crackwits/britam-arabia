@@ -221,6 +221,8 @@ export interface OurJourneyAttributes extends StrapiAttributes {
     section1_title: string;
     section1_desc: string;
     section1_image: CoverType | null;
+    section1_cta: string;
+    section1_file: CoverType | null;
     section2_title: string;
     section2_desc: string;
     section2_image: CoverType | null;

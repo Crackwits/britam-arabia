@@ -128,8 +128,8 @@ export default function OurJourneyTemplate({ ourJourneydata, critical_environmen
                     desc={ourJourneydata.section1_desc}
                     cta=""
                     cta_link=""
-                    cta2_label=""
-                    cta2_link=""
+                    cta2_label={ourJourneydata.section1_cta}
+                    cta2_link={ourJourneydata.section1_file?.url || ''}
                     image={ourJourneydata.section1_image} />
                 <OurJourneySection2 isArabic={isArabic} title={ourJourneydata.section2_title}
                     desc={ourJourneydata.section2_desc}

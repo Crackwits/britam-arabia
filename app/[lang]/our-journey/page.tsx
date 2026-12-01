@@ -31,6 +31,7 @@ export default async function OurJourney({ params }: { params: Params }) {
         {
             image: true,
             section1_image: true,
+            section1_file: true,
             section2_image: true,
             section4_image: true,
             team_members: { populate: "*" },
