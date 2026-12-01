@@ -9,11 +9,14 @@ import MediaBlock from "@/components/core/molecules/MediaBlock";
 import OurJourneySection2 from "../../organisms/sections/OurJourneySection2";
 import LeadershipSection from "../../organisms/sections/LeadershipSection";
 import CriticalEnvironmentsSection from "../../organisms/sections/CriticalEnvironmentsSection";
+import { STRAPI_URL } from '@/components/lib/settings';
 interface OurJourneyTemplateProps {
     ourJourneydata: OurJourneyAttributes;
     critical_environments: CriticalEnvironments[];
     lang: string;
 }
+const getMediaUrl = (url?: string) =>
+    url ? `${STRAPI_URL}${url}` : "";
 
 export default function OurJourneyTemplate({ ourJourneydata, critical_environments, lang }: OurJourneyTemplateProps) {
     const isArabic = lang === 'ar';
@@ -21,6 +24,7 @@ export default function OurJourneyTemplate({ ourJourneydata, critical_environmen
     const [activeSection, setActiveSection] = useState('herobanner');
     const [visibleSections, setVisibleSections] = useState(new Set());
     const [scrollProgress, setScrollProgress] = useState(0);
+    const pdfUrl = getMediaUrl(ourJourneydata.section1_file?.url);
 
     // Refs for sections
     const herobannerRef = useRef<HTMLElement | null>(null);
@@ -129,7 +133,7 @@ export default function OurJourneyTemplate({ ourJourneydata, critical_environmen
                     cta=""
                     cta_link=""
                     cta2_label={ourJourneydata.section1_cta}
-                    cta2_link={ourJourneydata.section1_file?.url || ''}
+                    cta2_link={pdfUrl}
                     image={ourJourneydata.section1_image} />
                 <OurJourneySection2 isArabic={isArabic} title={ourJourneydata.section2_title}
                     desc={ourJourneydata.section2_desc}
