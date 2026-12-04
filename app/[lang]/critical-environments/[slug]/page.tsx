@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getBySlug, getCollection } from "@/components/lib/api";
+import { getBySlug, getCollection, getLocalePaths } from "@/components/lib/api";
 import { buildMetadata } from "@/components/lib/seo";
 import { SUPPORTED_LOCALES } from "@/components/lib/locales";
 import type { CriticalEnvironments } from "@/components/lib/types";
@@ -49,7 +49,11 @@ export async function generateMetadata({
         } // nested populate object
     );
 
+    // hreflang must point at each locale's own slug (they can differ in Strapi)
+    const localePaths = await getLocalePaths("critical-projects", slug, lang, "/critical-environments");
+
     return buildMetadata(page?.seo, lang, `/critical-environments/${slug}`, {
+        localePaths,
         fallback: {
             title: page?.name && `${page.name} | Britam Arabia`,
             description: page?.content,

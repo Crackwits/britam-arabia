@@ -40,6 +40,55 @@ const PLACEHOLDER = {
     },
 } satisfies Record<Lang, { title: string; description: string; imageAlt: string }>;
 
+const HAS_ARABIC = /[؀-ۿ]/;
+const BRAND_AR = "بريتام العربية";
+
+/**
+ * Page-level fallbacks, used when Strapi has no usable SEO entry for the page in
+ * that locale (Strapi still wins when it has one). Arabic pages without their own
+ * entry used to share one placeholder description and show English titles.
+ */
+const PAGE_FALLBACKS: Partial<Record<Lang, Record<string, { title: string; description: string }>>> = {
+    ar: {
+        "/assess-risk": {
+            title: `تقييم مخاطر الحريق والجاهزية | ${BRAND_AR}`,
+            description: "احجز تقييمًا سريًا لجاهزية السلامة من الحرائق وسلامة الأرواح: مستوى المخاطر، ومسار الامتثال لمتطلبات الدفاع المدني، وجدول زمني للتنفيذ في موقعك.",
+        },
+        "/contact-us": {
+            title: `تواصل مع ${BRAND_AR} | خدمات الإطفاء والإنقاذ في السعودية`,
+            description: "تحدث مع بريتام العربية حول السلامة من الحرائق وسلامة الأرواح، والاستجابة للطوارئ، وتشغيل محطات الإطفاء في أنحاء المملكة العربية السعودية.",
+        },
+        "/cookies-policy": {
+            title: `سياسة ملفات تعريف الارتباط | ${BRAND_AR}`,
+            description: "ملفات تعريف الارتباط التي يستخدمها موقع بريتام العربية، وسبب استخدامها، وكيف يمكنك إدارة تفضيلاتك.",
+        },
+        "/faq": {
+            title: `الأسئلة الشائعة عن خدمات الإطفاء والإنقاذ | ${BRAND_AR}`,
+            description: "إجابات عن خدمات فرق الإطفاء الخاصة، والامتثال لمتطلبات الدفاع المدني، والاستجابة للطوارئ، والتدريب، وكيف تجهّز بريتام العربية فرق الإطفاء والإنقاذ في المملكة.",
+        },
+        "/insights": {
+            title: `رؤى | ${BRAND_AR}`,
+            description: "رؤى ودراسات حالة ووجهات نظر مستمدة من مشاريع بريتام العربية في السلامة من الحرائق والإطفاء والإنقاذ في المملكة العربية السعودية.",
+        },
+        "/life-at-britam": {
+            title: `وظائف الإطفاء والإنقاذ في السعودية | ${BRAND_AR}`,
+            description: "ابنِ مسيرتك المهنية في الإطفاء والإنقاذ مع بريتام العربية. اكتشف وظائف رجال الإطفاء والإدارة في المشاريع الكبرى والبنية التحتية الحيوية في المملكة.",
+        },
+        "/our-approach": {
+            title: `نهجنا في السلامة من الحرائق وسلامة الأرواح | ${BRAND_AR}`,
+            description: "نموذجنا القائم على التقييم والتصميم والتنفيذ يدمج السلامة من الحرائق منذ اليوم الأول، ثم يجهّز ويشغّل قدرات الإطفاء والإنقاذ للمشاريع في أنحاء المملكة.",
+        },
+        "/privacy-policy": {
+            title: `سياسة الخصوصية | ${BRAND_AR}`,
+            description: "كيف تجمع بريتام العربية المعلومات الشخصية المقدمة عبر موقعنا ونماذج الاستفسار وطلبات التوظيف، وكيف تستخدمها وتحميها.",
+        },
+        "/terms-conditions": {
+            title: `الشروط والأحكام | ${BRAND_AR}`,
+            description: "الشروط والأحكام التي تنظم استخدامك لموقع بريتام العربية ومحتواه.",
+        },
+    },
+};
+
 /** Put a real 1200x630 file at /public/og/default.png before shipping. */
 const PLACEHOLDER_IMAGE = {
     url: `${SITE_URL}/og/default.jpeg`,
@@ -134,19 +183,45 @@ export function buildMetadata(
         publishedTime?: string;
         modifiedTime?: string;
         fallback?: { title?: string; description?: string };
+        /**
+         * Path of this page in each locale, for pages whose slug differs per locale
+         * (Strapi i18n entries can have their own slug). `null` = no version in that
+         * locale, so no hreflang is emitted for it. Omitted locales use `path`.
+         */
+        localePaths?: Partial<Record<Lang, string | null>>;
     } = {}
 ): Metadata {
     const locale = resolveLang(lang);
     const cleanPath = normalizePath(path);
     const placeholder = PLACEHOLDER[locale];
     const fallback = options.fallback ?? {};
+    const pageFallback = PAGE_FALLBACKS[locale]?.[cleanPath];
 
     const s = (seo ?? {}) as Partial<StrapiSEO> & Record<string, any>;
 
     /* ---- text ---- */
-    const title = s.metaTitle?.trim() || fallback.title?.trim() || placeholder.title;
+    // On Arabic pages, ignore Strapi SEO text that has no Arabic in it: several
+    // Arabic entries carry the English copy (or nothing), which gave Arabic pages
+    // English titles and identical placeholder descriptions.
+    const usable = (text?: string | null) => {
+        const t = text?.trim();
+        if (!t) return "";
+        return locale === "ar" && !HAS_ARABIC.test(t) ? "" : t;
+    };
+    const rawTitle =
+        usable(s.metaTitle) ||
+        pageFallback?.title ||
+        usable(fallback.title) ||
+        (locale === "ar" ? "" : fallback.title?.trim()) ||
+        placeholder.title;
+    // Arabic pages use the Arabic brand name in the title suffix.
+    const title =
+        locale === "ar" ? rawTitle.replace(/\|\s*Britam Arabia\s*$/, `| ${BRAND_AR}`) : rawTitle;
     const description = clamp(
-        s.metaDescription?.trim() || stripHtml(fallback.description) || placeholder.description,
+        usable(s.metaDescription) ||
+            usable(stripHtml(fallback.description)) ||
+            pageFallback?.description ||
+            placeholder.description,
         160
     );
 
@@ -164,14 +239,28 @@ export function buildMetadata(
         : { ...PLACEHOLDER_IMAGE, alt: placeholder.imageAlt };
 
     /* ---- urls ---- */
-    // Support both `canonicalUrl` and Strapi's default `canonicalURL` field name.
+    // Support both `canonicalUrl` and Strapi's default `canonicalURL` field name, but
+    // only when it points into this page's own locale. Some Strapi entries had
+    // `https://www.britamarabia.com` or `/our-journey` (no locale), which redirect,
+    // so Google was told the Arabic page was a copy of the English one.
+    const selfUrl = `${NSITE_URL}/${locale}${cleanPath}`;
+    const strapiCanonical = stripTrailing(s.canonicalUrl?.trim() || s.canonicalURL?.trim() || "");
     const canonicalUrl =
-        s.canonicalUrl?.trim() ||
-        s.canonicalURL?.trim() ||
-        `${SITE_URL}/${locale}${cleanPath}`;
+        strapiCanonical === `${NSITE_URL}/${locale}` ||
+        strapiCanonical.startsWith(`${NSITE_URL}/${locale}/`)
+            ? strapiCanonical
+            : selfUrl;
 
+    const pathFor = (l: Lang): string | null => {
+        const p = options.localePaths?.[l];
+        if (p === null) return null;
+        return p === undefined ? cleanPath : normalizePath(p);
+    };
     const languages = Object.fromEntries(
-        SUPPORTED_LOCALES.map((l) => [l, `${SITE_URL}/${l}${cleanPath}`])
+        SUPPORTED_LOCALES.flatMap((l) => {
+            const p = pathFor(l);
+            return p === null ? [] : [[l, `${NSITE_URL}/${l}${p}`]];
+        })
     ) as Partial<Record<Lang, string>>;
 
     /* ---- robots ---- */
@@ -189,7 +278,7 @@ export function buildMetadata(
             canonical: canonicalUrl,
             languages: {
                 ...languages,
-                "x-default": `${SITE_URL}/en${cleanPath}`,
+                ...(languages.en && { "x-default": languages.en }),
             },
         },
 

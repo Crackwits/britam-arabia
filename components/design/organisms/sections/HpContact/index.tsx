@@ -12,6 +12,7 @@ import OrangeTriangle from "@/public/svg/orangetriangle";
 import { GlobalSettingAttributes } from "@/components/lib/types";
 import Honeypot, { readHoneypot } from "@/components/design/organisms/Forms/Honeypot";
 import { trackConversion } from "@/components/design/organisms/cookies/Analytics";
+import { EmailLink } from "@/components/lib/emailOff";
 // ─── Types ────────────────────────────────────────────────────────────────────
 // type SupportedLocale = keyof typeof translations; // → "en" | "ar"
 interface ContactSectionProps {
@@ -428,7 +429,7 @@ export default function HpContactSection({ locale, globalSettings, heading, body
                 </div>
                 <div>
                   <p className="text-sm sm:mb-2 mb-6">{t.emailLabel}</p>
-                  <a href={`mailto:${globalSettings?.email}`} target="_blank" className="hover:underline text-sm font-medium">{globalSettings?.email}</a>
+                  <EmailLink email={globalSettings?.email} target="_blank" className="hover:underline text-sm font-medium" />
                 </div>
 
               </div>

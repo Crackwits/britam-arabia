@@ -1,5 +1,5 @@
 import { STRAPI_API_TOKEN, STRAPI_URL } from "./settings";
-import { isSupportedLocale } from "./locales";
+import { SUPPORTED_LOCALES, isSupportedLocale, type Locale } from "./locales";
 
 export async function fetchStrapi(
     path: string,
@@ -224,4 +224,42 @@ export async function getBySlug<T>(
     // console.log(params);
     const data = await strapiGet<{ data: T[] }>(contentType, params);
     return data.data?.[0] ?? null;
+}
+// ─── Per-locale paths for i18n detail pages ──────────────────────────────────
+// Strapi i18n entries can have a different slug in each locale (e.g. the Arabic
+// Lucid Motors project is still `king-abdullah-economic-city-kaec`). Used for
+// hreflang so each language version points at a page that exists.
+// Returns { en: "/critical-environments/x", ar: "/critical-environments/y" | null }.
+export async function getLocalePaths(
+    contentType: string,
+    slug: string,
+    locale: string,
+    basePath: string
+): Promise<Partial<Record<Locale, string | null>>> {
+    const out: Partial<Record<Locale, string | null>> = {};
+    if (!isSupportedLocale(locale)) return out;
+    try {
+        const data = await strapiGet<{ data: { slug?: string; localizations?: { slug?: string; locale?: string }[] }[] }>(
+            contentType,
+            {
+                locale,
+                "filters[slug][$eq]": slug,
+                "fields[0]": "slug",
+                "populate[localizations][fields][0]": "slug",
+                "populate[localizations][fields][1]": "locale",
+            }
+        );
+        const item = data.data?.[0];
+        if (!item) return out;
+        for (const l of SUPPORTED_LOCALES) out[l] = null;
+        out[locale] = `${basePath}/${slug}`;
+        for (const loc of item.localizations ?? []) {
+            if (loc.slug && isSupportedLocale(loc.locale)) out[loc.locale] = `${basePath}/${loc.slug}`;
+        }
+    } catch (error) {
+        // If Strapi can't be reached, fall back to the same slug in every locale (old behaviour).
+        console.error(`getLocalePaths: ${contentType}/${slug}`, error);
+        return {};
+    }
+    return out;
 }

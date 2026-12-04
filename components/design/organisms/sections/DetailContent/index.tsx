@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { emailOff } from "@/components/lib/emailOff";
 
 type DetailContentProps = {
   content: string;
@@ -43,7 +44,7 @@ export default function DetailContent({ content }: DetailContentProps) {
         <div
           ref={contentRef}
           className="project-content"
-          dangerouslySetInnerHTML={{ __html: content }}
+          dangerouslySetInnerHTML={{ __html: emailOff(content) }}
         />
       </div>
     </section>

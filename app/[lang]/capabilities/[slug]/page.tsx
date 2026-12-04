@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getBySlug, getCollection } from "@/components/lib/api";
+import { getBySlug, getCollection, getLocalePaths } from "@/components/lib/api";
 import { buildMetadata } from "@/components/lib/seo";
 import { SUPPORTED_LOCALES } from "@/components/lib/locales";
 import type { Capabilities } from "@/components/lib/types";
@@ -53,7 +53,11 @@ export async function generateMetadata({
         } // nested populate object
     );
 
+    // hreflang must point at each locale's own slug (they can differ in Strapi)
+    const localePaths = await getLocalePaths("integrated-capabilities", slug, lang, "/capabilities");
+
     return buildMetadata(page?.seo, lang, `/capabilities/${slug}`, {
+        localePaths,
         // Placeholder content until the service pages are published
         noIndex: true,
         fallback: {

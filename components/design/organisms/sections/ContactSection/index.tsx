@@ -9,6 +9,7 @@ import { Loader2 } from "lucide-react";
 import { ContactusAttributes, GlobalSettingAttributes } from "@/components/lib/types";
 import Honeypot, { readHoneypot } from "@/components/design/organisms/Forms/Honeypot";
 import { trackConversion } from "@/components/design/organisms/cookies/Analytics";
+import { EmailLink } from "@/components/lib/emailOff";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -233,12 +234,10 @@ export default function ContactSection({
                                 <p className="text-sm text-darkLight mb-2">
                                     {t.emailLabel}
                                 </p>
-                                <a
-                                    href={`mailto:${globalsettings?.email}`}
+                                <EmailLink
+                                    email={globalsettings?.email}
                                     className="text-sm font-medium tracking-[0.84px] text-darkLight uppercase hover:underline transition-all pb-6"
-                                >
-                                    {globalsettings?.email}
-                                </a>
+                                />
                             </div>
 
                             {/* Address */}

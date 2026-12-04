@@ -7,6 +7,7 @@ import { CareersAttributes } from "@/components/lib/types";
 import type { FormType } from "../../Forms/Formoptions";
 import ManagementForm from "../../Forms/ManagementForm";
 import FirefighterForm from "../../Forms/FirefighterForm";
+import { emailOff } from "@/components/lib/emailOff";
 
 interface CareerDetailsSectionProps {
     career: CareersAttributes;
@@ -80,7 +81,7 @@ export default function CareerDetailsSection({
                     whileInView="visible"
                     viewport={{ once: true, margin: "-60px 0px" }}
                     className="project-content pt-6 max-w-5xl w-full"
-                    dangerouslySetInnerHTML={{ __html: career.content }}
+                    dangerouslySetInnerHTML={{ __html: emailOff(career.content) }}
                 />
             </div>
 

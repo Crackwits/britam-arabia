@@ -4,6 +4,7 @@ import { title } from "process";
 import { useEffect, useRef } from "react";
 import { PrivacyPolicyAttributes, TermsAndConditionsAttributes, CookiePolicyAttributes } from "@/components/lib/types";
 import { formatDate } from "@/components/providers/FormatDate";
+import { emailOff, localiseRootLinks } from "@/components/lib/emailOff";
 type PolicySectionProps = {
     data: PrivacyPolicyAttributes | TermsAndConditionsAttributes | CookiePolicyAttributes;
     lang: string;
@@ -70,7 +71,7 @@ export default function PolicySection({ data, lang, isArabic }: PolicySectionPro
                 <div
                     ref={contentRef}
                     className="legal-content"
-                    dangerouslySetInnerHTML={{ __html: data.content }}
+                    dangerouslySetInnerHTML={{ __html: emailOff(localiseRootLinks(data.content, lang)) }}
                 />
             </div>
         </section>

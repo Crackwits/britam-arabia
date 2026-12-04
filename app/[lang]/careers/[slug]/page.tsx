@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getBySlug, getCollection } from "@/components/lib/api";
+import { getBySlug, getCollection, getLocalePaths } from "@/components/lib/api";
 import { buildMetadata } from "@/components/lib/seo";
 import { SUPPORTED_LOCALES } from "@/components/lib/locales";
 import type { CareersAttributes } from "@/components/lib/types";
@@ -49,7 +49,11 @@ export async function generateMetadata({
         }
     );
 
+    // hreflang must point at each locale's own slug (they can differ in Strapi)
+    const localePaths = await getLocalePaths("careers", slug, lang, "/careers");
+
     return buildMetadata(page?.seo, lang, `/careers/${slug}`, {
+        localePaths,
         fallback: {
             title: page?.position && `${page.position} | Britam Arabia`,
             description: page?.brief || page?.content,

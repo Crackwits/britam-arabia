@@ -1,0 +1,46 @@
+# Britam Arabia
+
+> Britam Arabia is a Civil Defense-licensed private fire and rescue operator in Saudi Arabia. Established in 2010 as a Saudi-British joint venture and headquartered in Al Khobar, it provides fire station operations, emergency response, fire and life safety, operational readiness and training for giga-projects and critical infrastructure across the Kingdom.
+
+The site is in English at `https://www.britamarabia.com/en` and in Arabic at `https://www.britamarabia.com/ar`.
+
+## Main pages
+
+- [Home](https://www.britamarabia.com/en): fire and rescue services in Saudi Arabia
+- [Our Journey](https://www.britamarabia.com/en/our-journey): company history, leadership and the critical environments Britam Arabia protects
+- [Our Approach](https://www.britamarabia.com/en/our-approach): the Assess, Design, Deliver model for fire and life safety
+- [Assess Your Risk](https://www.britamarabia.com/en/assess-risk): request a confidential fire and life safety readiness assessment
+- [Life at Britam](https://www.britamarabia.com/en/life-at-britam): careers in fire and rescue
+- [FAQ](https://www.britamarabia.com/en/faq): private fire brigade services, Civil Defense compliance, emergency response and training
+- [Contact Us](https://www.britamarabia.com/en/contact-us)
+
+## Critical environments (projects)
+
+- [Grand Mosque Extension, Makkah](https://www.britamarabia.com/en/critical-environments/grand-mosque-extension-makkah)
+- [Jabal Omar Development Company](https://www.britamarabia.com/en/critical-environments/jabal-omar-development-company)
+- [Jeddah Tower](https://www.britamarabia.com/en/critical-environments/jeddah-tower)
+- [King Abdullah Economic City](https://www.britamarabia.com/en/critical-environments/king-abdullah-economic-city)
+- [Lucid Motors Manufacturing Facility, KAEC](https://www.britamarabia.com/en/critical-environments/lucid-motors-kaec)
+- [NEOM Community Village](https://www.britamarabia.com/en/critical-environments/neom-community-village)
+- [Saudi Telecom Company](https://www.britamarabia.com/en/critical-environments/saudi-telecom-company)
+- [Saudia Real Estate Company](https://www.britamarabia.com/en/critical-environments/saudia-real-estate-company)
+- [Six Flags Aquarabia](https://www.britamarabia.com/en/critical-environments/six-flags-aquarabia)
+- [Strategic Integrated Logistics Zone](https://www.britamarabia.com/en/critical-environments/strategic-integrated-logistics-zone)
+- [King Abdullah Gardens](https://www.britamarabia.com/en/critical-environments/king-abdullah-gardens)
+
+## Insights
+
+- [Building Operational Readiness Across 27 Stations](https://www.britamarabia.com/en/insights/building-operational-readiness-across-27-stations)
+- [Designing Fire Safety Into a Giga-Project From Day One](https://www.britamarabia.com/en/insights/designing-fire-safety-into-a-giga-project-from-day-one)
+- [Navigating GDCD Certification: A Structured Pathway](https://www.britamarabia.com/en/insights/navigating-gdcd-certification-a-structured-pathway)
+
+## Careers
+
+- [Firefighter career path](https://www.britamarabia.com/en/careers/firefighters-career)
+- [Management career path](https://www.britamarabia.com/en/careers/management-career)
+
+## Optional
+
+- [Sitemap](https://www.britamarabia.com/sitemap.xml)
+- [Privacy Policy](https://www.britamarabia.com/en/privacy-policy)
+- [Terms & Conditions](https://www.britamarabia.com/en/terms-conditions)

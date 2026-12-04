@@ -1,6 +1,7 @@
 'use client';
 
 import { QuestionAnswer } from "@/components/lib/types";
+import { emailOff } from "@/components/lib/emailOff";
 
 interface FAQItemProps {
     item: QuestionAnswer;
@@ -55,7 +56,7 @@ export default function FAQItem({ item,isArabic, isOpen, onToggle }: FAQItemProp
                     </p> */}
                     <div
                         className={`${isArabic ? "text-right" : "text-left"} faq-answer pb-5 text-base text-darkDefault`}
-                        dangerouslySetInnerHTML={{ __html: item.answer }}
+                        dangerouslySetInnerHTML={{ __html: emailOff(item.answer) }}
                     />
                 </div>
             </div>

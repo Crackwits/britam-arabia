@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getBySlug, getCollection } from "@/components/lib/api";
+import { getBySlug, getCollection, getLocalePaths } from "@/components/lib/api";
 import { buildMetadata } from "@/components/lib/seo";
 import { SUPPORTED_LOCALES } from "@/components/lib/locales";
 import type { InsightsAttributes } from "@/components/lib/types";
@@ -49,7 +49,11 @@ export async function generateMetadata({
         } // nested populate object
     );
 
+    // hreflang must point at each locale's own slug (they can differ in Strapi)
+    const localePaths = await getLocalePaths("insights", slug, lang, "/insights");
+
     return buildMetadata(page?.seo, lang, `/insights/${slug}`, {
+        localePaths,
         fallback: {
             title: page?.title && `${page.title} | Britam Arabia`,
             description: page?.content,
