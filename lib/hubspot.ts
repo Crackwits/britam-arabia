@@ -29,6 +29,11 @@ export interface HubSpotLead {
     description: string;
 }
 
+/** On/off switch: nothing is sent to HubSpot unless ENABLE_HUBSPOT is exactly "true" */
+export function isHubSpotEnabled() {
+    return process.env.ENABLE_HUBSPOT === "true";
+}
+
 export function isHubSpotConfigured() {
     return Boolean(process.env.HUBSPOT_ACCESS_TOKEN);
 }

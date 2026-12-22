@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isMailConfigured, sendMail } from "@/lib/mail";
-import { createHubSpotLead, isHubSpotConfigured } from "@/lib/hubspot";
+import { createHubSpotLead, isHubSpotConfigured, isHubSpotEnabled } from "@/lib/hubspot";
 import { saveSubmission } from "@/lib/strapi-submissions";
 import { clean, HONEYPOT_FIELD, isHoneypotFilled, isRateLimited } from "@/lib/spam";
 
@@ -69,13 +69,14 @@ export async function POST(req: NextRequest) {
       <p style="color:#001239;white-space:pre-line;">${message}</p>
     `;
 
-        const recipient = process.env.HR_BUSINESS_EMAIL || process.env.HR_INFO_EMAIL;
+        const recipient = process.env.HR_INFO_EMAIL || process.env.HR_BUSINESS_EMAIL;
+        const hubspotEnabled = isHubSpotEnabled();
 
-        // The submission counts as received if the email, HubSpot or Strapi gets it
+        // The submission counts as received if the email, HubSpot (when enabled) or Strapi gets it
         const [mailResult, hubspotResult, strapiResult] = await Promise.allSettled([
             (async () => {
                 if (!recipient || !isMailConfigured()) {
-                    throw new Error("Missing mail config (HR_BUSINESS_EMAIL / MS_TENANT_ID / MS_CLIENT_ID / MS_CLIENT_SECRET / MS_SENDER)");
+                    throw new Error("Missing mail config (HR_INFO_EMAIL / MS_TENANT_ID / MS_CLIENT_ID / MS_CLIENT_SECRET / MS_SENDER)");
                 }
                 await sendMail({
                     to: recipient,
@@ -85,6 +86,7 @@ export async function POST(req: NextRequest) {
                 });
             })(),
             (async () => {
+                if (!hubspotEnabled) return;
                 if (!isHubSpotConfigured()) throw new Error("Missing HubSpot config (HUBSPOT_ACCESS_TOKEN)");
                 await createHubSpotLead({
                     source: "contact_form",
@@ -108,10 +110,10 @@ export async function POST(req: NextRequest) {
         if (strapiResult.status === "rejected") console.error("Contact form: Strapi save failed:", strapiResult.reason);
         if (
             mailResult.status === "rejected" &&
-            hubspotResult.status === "rejected" &&
+            (!hubspotEnabled || hubspotResult.status === "rejected") &&
             strapiResult.status === "rejected"
         ) {
-            throw new Error("Contact form: email, HubSpot and Strapi all failed");
+            throw new Error("Contact form: no channel received the submission");
         }
 
         return NextResponse.json({ success: true });
