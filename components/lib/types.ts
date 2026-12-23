@@ -142,6 +142,7 @@ export interface HomePageAttributes extends StrapiAttributes {
     section1_title: string;
     section1_desc: string;
     section1_cta: string;
+    section1_file: CoverType | null;
     section1_image: CoverType | null;
 
     section2_title: string;

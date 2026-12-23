@@ -17,7 +17,7 @@ import HpContactSection from "../../organisms/sections/HpContact";
 import { GlobalSettingAttributes } from "@/components/lib/types";
 import WhyChooseUsSection2 from '../../organisms/sections/WhyChooseUsSection2';
 import ServicesCarousel from '../../organisms/sections/HpServicesCarousel';
-
+import { STRAPI_URL } from '@/components/lib/settings';
 
 interface HomePageTemplateProps {
     homedata: HomePageAttributes;
@@ -26,6 +26,8 @@ interface HomePageTemplateProps {
     lang: string;
 }
 
+const getMediaUrl = (url?: string) =>
+    url ? `${STRAPI_URL}${url}` : "";
 
 export default function HomeTemplate({ homedata, capabilities, globalSettings, lang }: HomePageTemplateProps) {
     const isArabic = lang === 'ar';
@@ -33,6 +35,7 @@ export default function HomeTemplate({ homedata, capabilities, globalSettings, l
     const [activeSection, setActiveSection] = useState('herobanner');
     const [visibleSections, setVisibleSections] = useState(new Set());
     const [scrollProgress, setScrollProgress] = useState(0);
+    const pdfUrl = getMediaUrl(homedata.section1_file?.url);
 
     // Refs for sections
     const herobannerRef = useRef<HTMLElement | null>(null);
@@ -143,10 +146,10 @@ export default function HomeTemplate({ homedata, capabilities, globalSettings, l
             <section ref={resiliencesystemRef} id="resiliencesystem">
                 <MediaBlock lang={lang} isArabic={isArabic} title={homedata.section1_title}
                     desc={homedata.section1_desc}
-                    cta={homedata.section1_cta}
-                    cta_link="our-journey"
-                    cta2_label=""
-                    cta2_link=""
+                    cta=""
+                    cta_link=""
+                    cta2_label={homedata.section1_cta}
+                    cta2_link={pdfUrl}
                     image={homedata.section1_image} />
             </section>
             <ServicesCarousel lang={lang} isArabic={isArabic} services_entry_heading={homedata.services_entry_heading}

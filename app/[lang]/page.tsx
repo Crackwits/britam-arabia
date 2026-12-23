@@ -31,6 +31,7 @@ export default async function HomePage({ params }: { params: Params }) {
       image: true,
       partner_image: true,
       section1_image: true,
+      section1_file: true,
       section4_image: true,
       intro_what_you_get: { populate: "*" },
       intro_why_choose_us: { populate: "*" },
